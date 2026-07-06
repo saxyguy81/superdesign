@@ -131,7 +131,8 @@ export class ClaudeApiProvider extends LLMProvider {
                     Logger.info(`Created .superdesign directory: ${superdesignDir}`);
                 }
                 
-                this.workingDirectory = superdesignDir;
+                // Use workspace root as working directory (not .superdesign) to allow access to all project files
+                this.workingDirectory = workspaceRoot;
             } else {
                 Logger.warn('No workspace root found, using temporary directory');
                 // Fallback to OS temp directory if no workspace

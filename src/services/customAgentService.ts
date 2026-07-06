@@ -50,7 +50,8 @@ export class CustomAgentService implements AgentService {
                     this.outputChannel.appendLine(`.superdesign directory already exists: ${superdesignDir}`);
                 }
                 
-                this.workingDirectory = superdesignDir;
+                // Use workspace root as working directory (not .superdesign) to allow access to all project files
+                this.workingDirectory = workspaceRoot;
                 this.outputChannel.appendLine(`Working directory set to: ${this.workingDirectory}`);
             } else {
                 this.outputChannel.appendLine('No workspace root found, using fallback');

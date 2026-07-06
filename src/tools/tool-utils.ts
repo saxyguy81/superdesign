@@ -65,11 +65,7 @@ export function handleToolError(
  */
 export function validateWorkspacePath(filePath: string, context: ExecutionContext): ToolErrorResponse | null {
   try {
-    // Prevent directory traversal attacks
-    if (filePath.includes('..')) {
-      return handleToolError('Path cannot contain ".." for security reasons', 'Path validation', 'security');
-    }
-
+    // Note: We allow ".." in paths but validate the resolved path stays within workspace
     const normalizedWorkspace = path.normalize(context.workingDirectory);
     
     // Handle both absolute and relative paths
